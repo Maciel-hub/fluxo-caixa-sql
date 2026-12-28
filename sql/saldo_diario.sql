@@ -1,3 +1,6 @@
+-- Autor: Guilherme Maciel | https://github.com/Maciel-hub
+-- Copyright (c) 2026 Guilherme Maciel
+-- SPDX-License-Identifier: MIT (este aviso deve ser mantido em todas as cópias)
 -- Saldo projetado dia a dia. Parâmetros: :hoje e :dias
 -- Títulos vencidos ficam fora da projeção e aparecem em vencidos.sql.
 WITH RECURSIVE dia (data) AS (

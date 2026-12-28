@@ -1,3 +1,6 @@
+# Autor: Guilherme Maciel | https://github.com/Maciel-hub
+# Copyright (c) 2026 Guilherme Maciel
+# SPDX-License-Identifier: MIT (este aviso deve ser mantido em todas as cópias)
 """Cria um banco SQLite em memória com dados fictícios e mostra as consultas."""
 import argparse
 import sqlite3
@@ -52,6 +55,7 @@ def main():
     imprimir("SALDO PROJETADO", consultar(db, "saldo_diario", hoje=hoje, dias=a.dias))
     imprimir("PREVISTO X REALIZADO", consultar(db, "previsto_realizado"))
     imprimir("VENCIDOS EM ABERTO", consultar(db, "vencidos", hoje=hoje))
+    print("\nfluxo-caixa-sql, por Guilherme Maciel (github.com/Maciel-hub)")
 
 
 if __name__ == "__main__":

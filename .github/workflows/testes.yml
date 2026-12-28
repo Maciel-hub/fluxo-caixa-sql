@@ -1,3 +1,6 @@
+# Autor: Guilherme Maciel | https://github.com/Maciel-hub
+# Copyright (c) 2026 Guilherme Maciel
+# SPDX-License-Identifier: MIT (este aviso deve ser mantido em todas as cópias)
 name: testes
 on: [push, pull_request]
 jobs:
@@ -5,6 +8,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Assinatura do autor em todos os fontes
+        run: |
+          faltando=$(git ls-files '*.py' '*.js' '*.sql' '*.html' '*.xml' '*.yml' | xargs grep -L "Autor: Guilherme Maciel" || true)
+          if [ -n "$faltando" ]; then echo "Sem assinatura:"; echo "$faltando"; exit 1; fi
+          grep -q "Copyright (c) 2026 Guilherme Maciel" LICENSE
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

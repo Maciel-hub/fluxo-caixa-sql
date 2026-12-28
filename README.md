@@ -1,6 +1,17 @@
-# Fluxo de caixa em SQL
+<div align="center">
 
-![testes](https://github.com/Maciel-hub/fluxo-caixa-sql/actions/workflows/testes.yml/badge.svg)
+<img width="100%" src="assets/banner.svg" alt="Fluxo de caixa em SQL, por Guilherme Maciel" />
+
+<br/>
+
+<a href="https://github.com/Maciel-hub/fluxo-caixa-sql/actions/workflows/testes.yml"><img src="https://github.com/Maciel-hub/fluxo-caixa-sql/actions/workflows/testes.yml/badge.svg" alt="testes" /></a>
+<img src="https://img.shields.io/badge/SQL-171321?style=flat-square&logo=sqlite&logoColor=6EE7FF" alt="SQL" />
+<img src="https://img.shields.io/badge/Python-171321?style=flat-square&logo=python&logoColor=9B7BFF" alt="Python" />
+<img src="https://img.shields.io/badge/Licença%20MIT-171321?style=flat-square&logo=opensourceinitiative&logoColor=FF4D9D" alt="Licença MIT" />
+
+</div>
+
+# Fluxo de caixa em SQL
 
 Consultas SQL que respondem três perguntas do financeiro: **quanto vou ter em caixa**, **o previsto aconteceu?** e **o que está vencido?**
 
@@ -42,3 +53,15 @@ python -m unittest discover -s tests -v
 ## Limites
 
 Títulos vencidos não entram na projeção, porque não há como saber quando serão pagos; eles aparecem em consulta própria. As consultas usam funções de data do SQLite e precisam de ajuste em outros bancos. Todos os dados são fictícios.
+
+## Autoria
+
+Criado por **[Guilherme Maciel](https://github.com/Maciel-hub)**. Licença [MIT](LICENSE): você pode usar, modificar e distribuir, desde que mantenha o aviso de copyright e a licença nas cópias.
+
+---
+
+<div align="center">
+
+<a href="https://github.com/Maciel-hub"><img src="https://img.shields.io/badge/Feito%20por-Guilherme%20Maciel-171321?style=for-the-badge&logo=github&logoColor=FFFFFF&labelColor=171321&color=9B7BFF" alt="Feito por Guilherme Maciel" /></a>
+
+</div>

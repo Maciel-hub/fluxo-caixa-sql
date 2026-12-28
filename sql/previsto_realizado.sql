@@ -1,3 +1,6 @@
+-- Autor: Guilherme Maciel | https://github.com/Maciel-hub
+-- Copyright (c) 2026 Guilherme Maciel
+-- SPDX-License-Identifier: MIT (este aviso deve ser mantido em todas as cópias)
 -- Previsto (pelo vencimento) x realizado (pela data da baixa), por mês.
 WITH movimento AS (
     SELECT substr(vencimento, 1, 7) AS mes, tipo, valor AS previsto, 0 AS realizado

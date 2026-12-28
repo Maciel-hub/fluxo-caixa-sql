@@ -1,3 +1,6 @@
+-- Autor: Guilherme Maciel | https://github.com/Maciel-hub
+-- Copyright (c) 2026 Guilherme Maciel
+-- SPDX-License-Identifier: MIT (este aviso deve ser mantido em todas as cópias)
 -- Dados fictícios. Data de referência do exemplo: 2026-03-10
 INSERT INTO conta VALUES (1, 'Caixa', 50000), (2, 'Banco', 200000);
 
