@@ -2,11 +2,13 @@
 # Copyright (c) 2026 Guilherme Maciel
 # SPDX-License-Identifier: MIT (este aviso deve ser mantido em todas as cópias)
 import sqlite3
+import subprocess
 import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+RAIZ = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RAIZ))
 from relatorio import banco, consultar
 
 HOJE = "2026-03-10"
@@ -40,6 +42,17 @@ class Testes(unittest.TestCase):
     def test_vencidos_com_baixa_parcial(self):
         r = [(l["descricao"], l["dias_atraso"], l["em_aberto"]) for l in consultar(self.db, "vencidos", hoje=HOJE)]
         self.assertEqual(r, [("Venda 1002", 5, 70000), ("Fornecedor A", 2, 60000)])
+
+    def test_baixa_futura_nao_some_da_projecao(self):
+        self.db.execute("INSERT INTO baixa VALUES (4, 6, 2, '2026-03-14', 220000)")
+        linhas = consultar(self.db, "saldo_diario", hoje=HOJE, dias=7)
+        self.assertEqual(linhas[-1]["saldo"], 120000)
+
+    def test_relatorio_completo(self):
+        r = subprocess.run([sys.executable, "relatorio.py"], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        for titulo in ("SALDO PROJETADO", "PREVISTO X REALIZADO", "VENCIDOS EM ABERTO"):
+            self.assertIn(titulo, r.stdout)
 
     def test_banco_vazio_e_data_invalida(self):
         db = banco(com_dados=False)

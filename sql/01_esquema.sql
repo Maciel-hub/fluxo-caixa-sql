@@ -27,10 +27,3 @@ CREATE TABLE baixa (
 
 CREATE INDEX idx_titulo_vencimento ON titulo (vencimento);
 CREATE INDEX idx_baixa_titulo ON baixa (titulo_id);
-
-CREATE VIEW titulo_aberto AS
-SELECT t.*, t.valor - COALESCE(SUM(b.valor), 0) AS em_aberto
-FROM titulo t
-LEFT JOIN baixa b ON b.titulo_id = t.id
-GROUP BY t.id
-HAVING em_aberto > 0;

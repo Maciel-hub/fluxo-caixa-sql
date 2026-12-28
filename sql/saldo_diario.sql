@@ -8,6 +8,14 @@ WITH RECURSIVE dia (data) AS (
     UNION ALL
     SELECT date(data, '+1 day') FROM dia WHERE data < date(:hoje, '+' || (:dias - 1) || ' day')
 ),
+titulo_aberto AS (
+    -- Só contam as baixas feitas até :hoje, igual ao saldo inicial.
+    SELECT t.*, t.valor - COALESCE(SUM(b.valor), 0) AS em_aberto
+    FROM titulo t
+    LEFT JOIN baixa b ON b.titulo_id = t.id AND b.data <= :hoje
+    GROUP BY t.id
+    HAVING em_aberto > 0
+),
 saldo_hoje AS (
     SELECT (SELECT COALESCE(SUM(saldo_inicial), 0) FROM conta)
          + (SELECT COALESCE(SUM(CASE t.tipo WHEN 'R' THEN b.valor ELSE -b.valor END), 0)

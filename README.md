@@ -25,7 +25,7 @@ Consultas SQL que respondem três perguntas do financeiro: **quanto vou ter em c
 | [`previsto_realizado.sql`](sql/previsto_realizado.sql) | Receitas e despesas previstas e realizadas por mês |
 | [`vencidos.sql`](sql/vencidos.sql) | Títulos vencidos, dias de atraso e valor em aberto |
 
-Usa CTE recursiva para gerar o calendário, função de janela para o saldo acumulado, *view* para baixas parciais e valores em centavos inteiros.
+Usa CTE recursiva para gerar o calendário, função de janela para o saldo acumulado, `LEFT JOIN` com `HAVING` para baixas parciais e valores em centavos inteiros.
 
 ## Como usar
 
@@ -44,6 +44,39 @@ SALDO PROJETADO
 ...
 ```
 
+Troque `--hoje` e `--dias` para ver outros períodos.
+
+## Modelo de dados
+
+```mermaid
+erDiagram
+    CONTA ||--o{ BAIXA : recebe
+    TITULO ||--o{ BAIXA : "é quitado por"
+    CONTA { int id text nome int saldo_inicial }
+    TITULO { int id text tipo text descricao text vencimento int valor }
+    BAIXA { int id int titulo_id int conta_id text data int valor }
+```
+
+`tipo` é `R` (receber) ou `P` (pagar), e os valores ficam em centavos.
+
+## Decisões
+
+- **Baixas até a data de referência:** pagamentos posteriores a `:hoje` continuam na projeção, na data do vencimento.
+- **Vencidos fora da projeção:** não há como saber quando serão pagos, então aparecem em consulta própria.
+- **Dias sem movimento aparecem:** o calendário é gerado pela consulta, sem buracos no período.
+
+## Estrutura
+
+```text
+sql/01_esquema.sql           tabelas e índices
+sql/02_dados.sql             dados fictícios
+sql/saldo_diario.sql         projeção diária
+sql/previsto_realizado.sql   comparação mensal
+sql/vencidos.sql             títulos em atraso
+relatorio.py                 executa as consultas e imprime
+tests/                       testes automáticos
+```
+
 ## Testes
 
 ```bash
@@ -52,7 +85,11 @@ python -m unittest discover -s tests -v
 
 ## Limites
 
-Títulos vencidos não entram na projeção, porque não há como saber quando serão pagos; eles aparecem em consulta própria. As consultas usam funções de data do SQLite e precisam de ajuste em outros bancos. Todos os dados são fictícios.
+As consultas usam funções de data do SQLite e precisam de ajuste em outros bancos. Todos os dados são fictícios.
+
+## Histórico
+
+As mudanças de cada versão estão no [CHANGELOG](CHANGELOG.md).
 
 ## Autoria
 
